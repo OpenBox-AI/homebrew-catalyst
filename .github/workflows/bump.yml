@@ -1,0 +1,44 @@
+name: Bump
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag (blank for the newest)
+        required: false
+        type: string
+permissions:
+  contents: write
+concurrency: bump
+jobs:
+  bump:
+    runs-on: macos-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ inputs.tag }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - id: bump
+        run: |
+          scripts/bump ${TAG:+"$TAG"}
+          git diff --quiet || echo changed=1 >> "$GITHUB_OUTPUT"
+      - name: Audit and install the new version
+        if: steps.bump.outputs.changed
+        run: |
+          mkdir -p "$(brew --repository)/Library/Taps/openbox-ai"
+          ln -sfn "$PWD" "$(brew --repository)/Library/Taps/openbox-ai/homebrew-tap"
+          brew trust openbox-ai/tap
+          brew style openbox-ai/tap
+          brew audit --cask --online openbox-ai/tap/openbox
+          brew install --cask openbox-ai/tap/openbox
+          spctl --assess --type execute --verbose /Applications/OpenBox.app
+          brew uninstall --cask openbox-ai/tap/openbox
+      - name: Commit
+        if: steps.bump.outputs.changed
+        run: |
+          version="$(sed -n 's/^  version "\(.*\)"$/\1/p' Casks/openbox.rb)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "openbox $version"
+          git push
