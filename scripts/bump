@@ -18,7 +18,7 @@ if [ "$(sed -n 's/^  version "\(.*\)"$/\1/p' "$cask")" = "$version" ]; then echo
 work="$(mktemp -d)"; trap 'rm -rf "$work"' EXIT
 digest() { # the file's own hash, which must match the one GitHub records for the asset
   local want got
-  curl -fsSL -o "$work/$1" "https://github.com/$repo/releases/download/$tag/$1"
+  curl --retry 3 --retry-all-errors -fsSL -o "$work/$1" "https://github.com/$repo/releases/download/$tag/$1"
   got="$(shasum -a 256 "$work/$1" | cut -d' ' -f1)"
   want="$(gh api "repos/$repo/releases/tags/$tag" --jq ".assets[] | select(.name == \"$1\") | .digest")"
   [ "$want" = "sha256:$got" ] || { echo "bump: $1 does not match GitHub's digest ($want)" >&2; exit 1; }

@@ -7,6 +7,8 @@ brew trust openbox-ai/catalyst
 brew install --cask openbox-ai/catalyst/openbox
 ```
 
+If you already installed OpenBox from a download, add `--force` so Homebrew replaces that copy.
+
 Then open **OpenBox** and follow setup. Catalyst is in pre-release, so this tap installs the newest release candidate until there is a stable version.
 
 ## Update
