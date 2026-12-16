@@ -1,10 +1,10 @@
-# OpenBox Homebrew tap
+# Catalyst Homebrew app
 
 Install [OpenBox Catalyst](https://github.com/OpenBox-AI/catalyst), the desktop app that checks what your coding agents are about to do. It needs macOS 13 or later, on Apple silicon or Intel.
 
 ```sh
-brew trust openbox-ai/tap
-brew install --cask openbox-ai/tap/openbox
+brew trust openbox-ai/catalyst
+brew install --cask openbox-ai/catalyst/openbox
 ```
 
 Then open **OpenBox** and follow setup. Catalyst is in pre-release, so this tap installs the newest release candidate until there is a stable version.

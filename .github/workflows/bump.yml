@@ -27,13 +27,13 @@ jobs:
         if: steps.bump.outputs.changed
         run: |
           mkdir -p "$(brew --repository)/Library/Taps/openbox-ai"
-          ln -sfn "$PWD" "$(brew --repository)/Library/Taps/openbox-ai/homebrew-tap"
-          brew trust openbox-ai/tap
-          brew style openbox-ai/tap
-          brew audit --cask --online openbox-ai/tap/openbox
-          brew install --cask openbox-ai/tap/openbox
+          ln -sfn "$PWD" "$(brew --repository)/Library/Taps/openbox-ai/homebrew-catalyst"
+          brew trust openbox-ai/catalyst
+          brew style openbox-ai/catalyst
+          brew audit --cask --online openbox-ai/catalyst/openbox
+          brew install --cask openbox-ai/catalyst/openbox
           spctl --assess --type execute --verbose /Applications/OpenBox.app
-          brew uninstall --cask openbox-ai/tap/openbox
+          brew uninstall --cask openbox-ai/catalyst/openbox
       - name: Commit
         if: steps.bump.outputs.changed
         run: |
