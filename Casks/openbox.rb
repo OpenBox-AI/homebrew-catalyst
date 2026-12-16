@@ -1,9 +1,9 @@
 cask "openbox" do
   arch arm: "arm64", intel: "amd64"
 
-  version "0.3.0-rc.10"
-  sha256 arm:   "9f443783d93409bd9dd581fe35d0e4f3697ffd053e1134fb6c75a32d21fb3d9f",
-         intel: "1bbb84b2c1886161bd202b793a46cae7402498ff28b093ae32519599560bce19"
+  version "0.3.0-rc.11"
+  sha256 arm:   "e930be7309c3c5af319a2c4f0211d990bdf11bb672b401c016a06d95e31754da",
+         intel: "8bced9f7741fd6eaeadbacd7e1e0d296bb675d6c54dbd9ed4bc568b8c9ab6e9a"
 
   url "https://github.com/OpenBox-AI/catalyst/releases/download/v#{version}/OpenBox-#{arch}.zip"
   name "OpenBox Catalyst"
