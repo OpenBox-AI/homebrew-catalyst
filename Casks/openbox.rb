@@ -10,16 +10,14 @@ cask "openbox" do
   desc "Checks what coding agents are about to do"
   homepage "https://github.com/OpenBox-AI/catalyst"
 
-  # Releases are pre-releases for now, which the built-in GitHub strategies skip.
   livecheck do
-    url "https://github.com/OpenBox-AI/catalyst.git"
-    regex(/^v(\d+(?:\.\d+)+(?:-rc\.\d+)?)$/i)
-    strategy :git
+    url :url
+    strategy :github_latest
   end
 
   depends_on macos: :ventura
 
-  app "OpenBox.app"
+  app "Catalyst.app"
 
   uninstall quit: "ai.openbox.desktop"
 
@@ -33,11 +31,11 @@ cask "openbox" do
   ]
 
   caveats <<~EOS
-    Open OpenBox to finish setup: it connects your coding agents and asks for
+    Open Catalyst to finish setup: it connects your coding agents and asks for
     an administrator once.
 
-    Before removing this cask, turn protection off: in OpenBox, choose
-    Settings > General > Uninstall OpenBox. `brew uninstall` removes only the
-    app, and the hooks that check your agents keep running without it.
+    Before removing this cask, turn protection off: in Catalyst, choose
+    Settings > General > Remove Catalyst > Uninstall. `brew uninstall` removes
+    only the app, and the hooks that check your agents keep running without it.
   EOS
 end

@@ -7,9 +7,9 @@ brew trust openbox-ai/catalyst
 brew install --cask openbox-ai/catalyst/openbox
 ```
 
-If you already installed OpenBox from a download, add `--force` so Homebrew replaces that copy.
+If you already installed Catalyst from a download, add `--force` so Homebrew replaces that copy.
 
-Then open **OpenBox** and follow setup. Catalyst is in pre-release, so this tap installs the newest release candidate until there is a stable version.
+Then open **Catalyst** and follow setup. This tap installs the newest stable release.
 
 ## Update
 
@@ -17,15 +17,15 @@ Then open **OpenBox** and follow setup. Catalyst is in pre-release, so this tap 
 brew update && brew upgrade --cask openbox
 ```
 
-Reopen OpenBox afterwards. If **Protection → Agents** offers **Update Protection**, choose it.
+Reopen Catalyst afterwards. The 0.3.0 release candidates named the app OpenBox, and the upgrade replaces it. If Catalyst offers **Update checks**, choose it.
 
 ## Remove
 
-1. In OpenBox, choose **Settings → General → Uninstall OpenBox**. This turns protection off and removes the hooks from your coding agents.
+1. In Catalyst, choose **Settings → General → Remove Catalyst → Uninstall**. This turns protection off and removes the hooks from your coding agents.
 2. Run `brew uninstall --cask openbox`. Add `--zap` to remove the app's window data too.
 
 `brew uninstall` on its own removes only the app. The hooks keep running without it.
 
 ## Maintaining
 
-`.github/workflows/bump.yml` checks for a new Catalyst release every hour, test-installs it and commits the new version. To do it by hand, run `scripts/bump` or `scripts/bump v0.3.0-rc.10`, then commit.
+`.github/workflows/bump.yml` checks for a new Catalyst release every hour, test-installs it and commits the new version. To do it by hand, run `scripts/bump` or `scripts/bump v0.3.4`, then commit.
