@@ -1,17 +1,16 @@
 #!/usr/bin/env bash
 # Points the cask at a Catalyst release: scripts/bump [TAG]
-# Without a tag it takes the newest published release, pre-releases included.
+# Without a tag it takes the newest stable release.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 repo=OpenBox-AI/catalyst
 cask=Casks/openbox.rb
 
 tag="${1:-$(gh api "repos/$repo/releases?per_page=50" --jq '
-  [.[] | select(.draft | not) | select(.tag_name | test("^v[0-9]+\\.[0-9]+\\.[0-9]+(-rc\\.[0-9]+)?$"))]
-  | max_by(.tag_name | ltrimstr("v") | split("-rc.")
-      | (.[0] | split(".") | map(tonumber)) + [(.[1] // "999999") | tonumber])
+  [.[] | select((.draft or .prerelease) | not) | select(.tag_name | test("^v[0-9]+\\.[0-9]+\\.[0-9]+$"))]
+  | max_by(.tag_name | ltrimstr("v") | split(".") | map(tonumber))
   | .tag_name')}"
-[[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-rc\.[0-9]+)?$ ]] || { echo "bump: not a release tag: $tag" >&2; exit 1; }
+[[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "bump: not a stable release tag: $tag" >&2; exit 1; }
 version="${tag#v}"
 if [ "$(sed -n 's/^  version "\(.*\)"$/\1/p' "$cask")" = "$version" ]; then echo "already at $version"; exit 0; fi
 

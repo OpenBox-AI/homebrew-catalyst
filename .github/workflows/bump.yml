@@ -33,7 +33,7 @@ jobs:
           brew style openbox-ai/catalyst
           brew audit --cask --online openbox-ai/catalyst/openbox
           brew install --cask openbox-ai/catalyst/openbox
-          spctl --assess --type execute --verbose /Applications/OpenBox.app
+          spctl --assess --type execute --verbose /Applications/Catalyst.app
           brew uninstall --cask openbox-ai/catalyst/openbox
       - name: Commit
         if: steps.bump.outputs.changed
